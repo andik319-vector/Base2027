@@ -1,0 +1,624 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<link rel="icon" href="data:," />
+<title>Base2027 — 2027, Year of Base</title>
+<meta name="description" content="A doodle family having fun celebrating Base. Click the blue bread, let's go to 2027!" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blue:#0052ff;
+    --blue-dark:#003ec4;
+    --ink:#232323;
+    --paper:#fff9ea;
+    --paper2:#fffdf4;
+    --pink:#ffd9e2;
+    --yellow:#ffe58a;
+    --green:#cdeccb;
+    --sky:#d6e6ff;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;color:var(--ink);
+    font-family:"Patrick Hand",system-ui,sans-serif;
+    background:
+      linear-gradient(rgba(0,82,255,.055) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(0,82,255,.055) 1px,transparent 1px),
+      var(--paper);
+    background-size:28px 28px,28px 28px,auto;
+    overflow-x:hidden;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  button{font:inherit;cursor:pointer;color:inherit}
+  button:focus-visible,[tabindex]:focus-visible{outline:3px dashed var(--blue);outline-offset:3px;border-radius:8px}
+  .wrap{max-width:980px;margin:0 auto;padding:22px 18px 56px}
+
+  /* ---------- header ---------- */
+  .toprow{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+  .logo{display:flex;align-items:center;gap:10px;font-size:26px;letter-spacing:.5px}
+  .logo .sq{
+    width:34px;height:34px;background:var(--blue);flex:none;
+    border:3px solid var(--ink);
+    border-radius:58% 42% 55% 45%/45% 58% 42% 55%;
+    display:grid;place-items:center;transform:rotate(-6deg);
+  }
+  .logo .sq::after{content:"";width:16px;height:6px;background:#fff;border-radius:3px;transform:rotate(2deg)}
+  .badge{
+    background:var(--yellow);border:2.5px solid var(--ink);padding:5px 14px 3px;
+    border-radius:255px 15px 225px 15px/15px 225px 15px 255px;
+    transform:rotate(2deg);font-size:17px;box-shadow:2px 3px 0 rgba(35,35,35,.85);
+  }
+  h1{
+    margin:26px 0 0;text-align:center;line-height:.95;
+    font-size:clamp(54px,13vw,124px);letter-spacing:1px;color:var(--blue);
+    text-shadow:3px 3px 0 #fff,6px 6px 0 rgba(35,35,35,.9);
+  }
+  h1 .yr{color:var(--ink);text-shadow:3px 3px 0 var(--yellow),6px 6px 0 rgba(35,35,35,.9)}
+  h1 span{display:inline-block}
+  h1 .r1{transform:rotate(-3deg)} h1 .r2{transform:rotate(2deg) translateY(3px)}
+  h1 .r3{transform:rotate(-1.5deg)} h1 .r4{transform:rotate(3deg) translateY(-2px)}
+  .squiggle{display:block;margin:6px auto 0;width:min(520px,82vw)}
+  .sub{
+    text-align:center;font-size:clamp(19px,3.4vw,24px);line-height:1.35;
+    max-width:640px;margin:16px auto 0;
+  }
+  .sub b{color:var(--blue)}
+  .hint{
+    text-align:center;font-family:"Caveat",cursive;font-size:clamp(24px,4.5vw,32px);
+    color:var(--blue-dark);transform:rotate(-1.5deg);margin:10px 0 0;
+  }
+
+  /* ---------- scene sheet ---------- */
+  .sheet{
+    position:relative;margin:30px auto 0;background:var(--paper2);
+    border:3px solid var(--ink);
+    border-radius:255px 18px 225px 18px/18px 225px 18px 255px;
+    box-shadow:6px 8px 0 rgba(35,35,35,.85);
+    padding:14px 10px 4px;
+  }
+  .tape{
+    position:absolute;width:110px;height:30px;background:rgba(255,229,138,.85);
+    border-left:2px dashed rgba(35,35,35,.35);border-right:2px dashed rgba(35,35,35,.35);
+    z-index:5;pointer-events:none;
+  }
+  .tape.tl{top:-16px;left:34px;transform:rotate(-7deg)}
+  .tape.tr{top:-16px;right:34px;transform:rotate(6deg)}
+  .stage{position:relative;aspect-ratio:800/545}
+  .stage svg.scene{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:visible}
+  .person{transform-box:fill-box;transform-origin:50% 100%;animation:bob 1.6s ease-in-out infinite}
+  .person.p2{animation-delay:.25s}.person.p3{animation-delay:.5s}.person.p4{animation-delay:.75s}
+  @keyframes bob{0%,100%{transform:translateY(0) rotate(-.6deg)}50%{transform:translateY(-9px) rotate(.8deg)}}
+  .spark{transform-box:fill-box;transform-origin:center;animation:twinkle 1.4s ease-in-out infinite}
+  .spark.s2{animation-delay:.4s}.spark.s3{animation-delay:.8s}
+  @keyframes twinkle{0%,100%{transform:scale(.7) rotate(0deg);opacity:.55}50%{transform:scale(1.25) rotate(20deg);opacity:1}}
+
+  .bubble{
+    position:absolute;top:1%;right:1.5%;z-index:4;max-width:46%;
+    background:#fff;border:3px solid var(--ink);text-align:left;
+    border-radius:225px 18px 255px 18px/18px 255px 18px 225px;
+    padding:10px 16px 8px;transform:rotate(1.6deg);
+    box-shadow:3px 4px 0 rgba(35,35,35,.85);min-height:44px;
+    transition:transform .15s;
+  }
+  .bubble:active{transform:rotate(1.6deg) scale(.96)}
+  .bubble .who{font-family:"Caveat",cursive;font-size:19px;color:var(--blue);line-height:1}
+  .bubble .say{font-size:clamp(16px,3.2vw,23px);line-height:1.2;margin-top:2px}
+  .bubble::after{
+    content:"";position:absolute;left:26px;bottom:-17px;width:22px;height:22px;background:#fff;
+    border-right:3px solid var(--ink);border-bottom:3px solid var(--ink);
+    transform:rotate(52deg) skew(18deg,18deg);
+  }
+
+  /* blue breads on the table */
+  .bread{
+    position:absolute;z-index:3;width:19%;min-width:64px;aspect-ratio:150/92;
+    background:none;border:none;padding:0;transform:translateX(-50%);
+  }
+  .bread svg{width:100%;height:100%;display:block;overflow:visible;transition:transform .18s}
+  .bread:hover svg{transform:translateY(-4px) rotate(-2deg)}
+  .bread:active svg{transform:scale(.9)}
+  .bread .loaf{transform-box:fill-box;transform-origin:50% 90%;transition:transform .25s}
+  .bread.b1{left:20%;bottom:9.5%}
+  .bread.b2{left:50%;bottom:9.5%}
+  .bread.b3{left:80%;bottom:9.5%}
+  .plus1{
+    position:absolute;z-index:6;font-family:"Caveat",cursive;font-weight:700;
+    font-size:30px;color:var(--blue);pointer-events:none;
+    animation:floatup 1s ease-out forwards;text-shadow:1px 1px 0 #fff;
+  }
+  @keyframes floatup{0%{opacity:0;transform:translate(-50%,0) rotate(-6deg) scale(.7)}
+    20%{opacity:1}100%{opacity:0;transform:translate(-50%,-74px) rotate(7deg) scale(1.2)}}
+
+  /* ---------- controls ---------- */
+  .controls{
+    display:flex;flex-wrap:wrap;gap:16px;justify-content:center;align-items:stretch;
+    margin:28px auto 0;max-width:820px;
+  }
+  .counter{
+    background:#fff;border:3px solid var(--ink);padding:10px 22px 8px;text-align:center;
+    border-radius:15px 225px 15px 255px/225px 15px 255px 15px;
+    box-shadow:4px 5px 0 rgba(35,35,35,.85);transform:rotate(-1deg);
+    display:flex;flex-direction:column;justify-content:center;min-width:230px;
+  }
+  .counter .n{font-size:40px;line-height:1;color:var(--blue)}
+  .counter .lbl{font-size:18px}
+  .counter .mood{font-family:"Caveat",cursive;font-size:23px;color:var(--blue-dark);line-height:1.15;margin-top:2px}
+  .gas{
+    background:var(--blue);color:#fff;border:3px solid var(--ink);
+    font-size:clamp(26px,5vw,34px);padding:14px 34px 10px;min-height:64px;
+    border-radius:255px 18px 225px 18px/18px 225px 18px 255px;
+    box-shadow:5px 6px 0 rgba(35,35,35,.9);transform:rotate(1deg);
+    transition:transform .12s,box-shadow .12s;
+  }
+  .gas:hover{transform:rotate(1deg) translateY(-2px)}
+  .gas:active{transform:rotate(1deg) translate(4px,5px);box-shadow:1px 1px 0 rgba(35,35,35,.9)}
+
+  /* ---------- marquee tape ---------- */
+  .strip{
+    margin:44px -18px 0;background:var(--blue);color:#fff;transform:rotate(-1.4deg);
+    border-top:3px solid var(--ink);border-bottom:3px solid var(--ink);
+    overflow:hidden;white-space:nowrap;padding:7px 0 4px;font-size:21px;letter-spacing:2px;
+  }
+  .strip .track{display:inline-block;animation:slide 22s linear infinite}
+  @keyframes slide{to{transform:translateX(-50%)}}
+
+  /* ---------- sticky notes ---------- */
+  h2{font-size:clamp(32px,6vw,44px);text-align:center;margin:48px 0 4px}
+  h2 .u{color:var(--blue)}
+  .notes{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:22px}
+  .note{
+    border:3px solid var(--ink);padding:20px 18px 16px;position:relative;
+    box-shadow:4px 5px 0 rgba(35,35,35,.85);
+  }
+  .note::before{
+    content:"";position:absolute;top:-13px;left:50%;width:74px;height:24px;
+    background:rgba(255,255,255,.65);border-left:2px dashed rgba(35,35,35,.3);
+    border-right:2px dashed rgba(35,35,35,.3);transform:translateX(-50%) rotate(-3deg);
+  }
+  .note.n1{background:var(--pink);transform:rotate(-1.6deg);border-radius:18px 255px 18px 225px/225px 18px 255px 18px}
+  .note.n2{background:var(--sky);transform:rotate(1.2deg) translateY(8px);border-radius:255px 18px 225px 18px/18px 225px 18px 255px}
+  .note.n3{background:var(--green);transform:rotate(-.8deg);border-radius:225px 18px 255px 18px/18px 255px 18px 225px}
+  .note svg{width:52px;height:52px;display:block}
+  .note h3{margin:8px 0 4px;font-size:25px}
+  .note p{margin:0;font-size:18px;line-height:1.4}
+
+  /* ---------- countdown ---------- */
+  .count{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:24px}
+  .cell{
+    background:#fff;border:3px solid var(--ink);width:104px;padding:12px 0 8px;text-align:center;
+    box-shadow:4px 5px 0 rgba(35,35,35,.85);
+  }
+  .cell:nth-child(odd){transform:rotate(-1.6deg);border-radius:15px 225px 15px 255px/225px 15px 255px 15px}
+  .cell:nth-child(even){transform:rotate(1.4deg);border-radius:225px 15px 255px 15px/15px 255px 15px 225px}
+  .cell .v{font-size:44px;line-height:1;color:var(--blue)}
+  .cell .k{font-size:17px}
+  .count-note{text-align:center;font-family:"Caveat",cursive;font-size:27px;color:var(--blue-dark);margin:16px 0 0;transform:rotate(-1deg)}
+
+  footer{margin-top:52px;text-align:center;font-size:17px;line-height:1.5}
+  footer .heart{color:var(--blue)}
+  footer .small{font-size:15px;opacity:.75}
+
+  /* ---------- rocket + banner + confetti ---------- */
+  #confetti{position:fixed;inset:0;pointer-events:none;z-index:60}
+  .rocket{
+    position:fixed;left:-140px;bottom:6vh;width:120px;z-index:55;pointer-events:none;
+    opacity:0;transform:rotate(38deg);
+  }
+  .rocket.fly{animation:fly 2.6s cubic-bezier(.3,.6,.4,1) forwards}
+  @keyframes fly{
+    0%{opacity:0;transform:translate(0,0) rotate(38deg)}
+    8%{opacity:1}
+    100%{opacity:1;transform:translate(calc(100vw + 220px),-78vh) rotate(38deg)}
+  }
+  .flame{transform-box:fill-box;transform-origin:50% 0%;animation:flick .18s ease-in-out infinite alternate}
+  @keyframes flick{from{transform:scaleY(.75)}to{transform:scaleY(1.2)}}
+  .banner{
+    position:fixed;left:50%;top:34%;z-index:58;pointer-events:none;
+    transform:translate(-50%,-50%) rotate(-3deg) scale(.5);opacity:0;
+    background:var(--yellow);border:4px solid var(--ink);color:var(--ink);
+    font-size:clamp(34px,8vw,64px);padding:12px 34px 6px;text-align:center;line-height:1.05;
+    border-radius:255px 20px 225px 20px/20px 225px 20px 255px;
+    box-shadow:7px 9px 0 rgba(35,35,35,.9);white-space:nowrap;
+  }
+  .banner.show{animation:pop 2.6s ease forwards}
+  @keyframes pop{
+    0%{opacity:0;transform:translate(-50%,-50%) rotate(-3deg) scale(.4)}
+    14%{opacity:1;transform:translate(-50%,-50%) rotate(-3deg) scale(1.08)}
+    22%{transform:translate(-50%,-50%) rotate(-3deg) scale(1)}
+    82%{opacity:1}
+    100%{opacity:0;transform:translate(-50%,-62%) rotate(-3deg) scale(1)}
+  }
+  .shake{animation:shake .5s ease}
+  @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px) rotate(-.4deg)}75%{transform:translateX(5px) rotate(.4deg)}}
+
+  @media (max-width:640px){
+    .notes{grid-template-columns:1fr;max-width:420px;margin-left:auto;margin-right:auto}
+    .note.n2{transform:rotate(1.2deg)}
+    .bubble{max-width:54%;padding:7px 12px 5px}
+    .bubble .who{font-size:16px}
+    .bubble .say{font-size:15px}
+    .tape{width:74px;height:22px}
+    .tape.tl{top:-11px;left:20px}.tape.tr{top:-11px;right:20px}
+    .cell{width:calc(25% - 11px);min-width:70px}
+    .cell .v{font-size:34px}
+    .counter{flex:1}
+    .gas{flex:1}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .person,.spark,.strip .track,.flame{animation:none}
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<div class="rocket" id="rocket" aria-hidden="true">
+  <svg viewBox="0 0 120 170">
+    <g fill="none" stroke="#232323" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+      <path class="flame" d="M46 138 Q60 168 74 138 Q66 150 60 146 Q54 150 46 138Z" fill="#ffb703"/>
+      <path d="M60 6 Q92 44 88 104 L32 104 Q28 44 60 6Z" fill="#fff"/>
+      <path d="M33 88 Q12 108 14 132 L36 116Z" fill="#0052ff"/>
+      <path d="M87 88 Q108 108 106 132 L84 116Z" fill="#0052ff"/>
+      <path d="M32 104 L88 104 L84 124 L36 124Z" fill="#0052ff"/>
+      <circle cx="60" cy="58" r="17" fill="#d6e6ff"/>
+      <path d="M52 58 h16" stroke="#0052ff" stroke-width="7"/>
+      <path d="M48 44 q4-5 9-3 M66 70 q5 2 4 7" stroke-width="3"/>
+    </g>
+  </svg>
+</div>
+<div class="banner" id="banner" aria-hidden="true">2027,<br>WE'RE COMING!</div>
+
+<main class="wrap">
+  <div class="toprow">
+    <div class="logo"><span class="sq" aria-hidden="true"></span>Base2027</div>
+    <div class="badge">just have fun!</div>
+  </div>
+
+  <h1 aria-label="2027, Year of Base">
+    <span class="yr"><span class="r1">2</span><span class="r2">0</span><span class="r3">2</span><span class="r4">7</span></span><br>
+    <span class="r2">Y</span><span class="r1">E</span><span class="r4">A</span><span class="r3">R</span>
+    <span class="r2">O</span><span class="r1">F</span><br>
+    <span class="r3">B</span><span class="r1">A</span><span class="r4">S</span><span class="r2">E</span>
+  </h1>
+  <svg class="squiggle" viewBox="0 0 520 24" aria-hidden="true">
+    <path d="M6 14 Q 40 4 74 13 T 142 13 T 210 13 T 278 13 T 346 13 T 414 13 T 482 13 T 514 12"
+      fill="none" stroke="#0052ff" stroke-width="6" stroke-linecap="round"/>
+  </svg>
+
+  <p class="sub">The family is <b>super excited</b> explaining Base at the dinner table.
+  Hands up, stars in their eyes. Don't just look at the blue bread — <b>click it!</b></p>
+  <p class="hint">psst… click the bread, and the speech bubble too ↓</p>
+
+  <!-- ======== doodle family scene ======== -->
+  <section class="sheet" id="sheet" aria-label="Doodle family celebrating Base">
+    <div class="tape tl"></div><div class="tape tr"></div>
+    <div class="stage" id="stage">
+      <svg class="scene" viewBox="0 0 800 545" aria-hidden="true">
+        <defs>
+          <g id="person">
+            <!-- arms up, excited -->
+            <path d="M-34 34 L-72 -34 M34 34 L72 -34" fill="none" stroke="#232323" stroke-width="6" stroke-linecap="round"/>
+            <path d="M-78 -40 l-6 -12 M-70 -42 l2 -13 M78 -40 l6 -12 M70 -42 l-2 -13" stroke="#232323" stroke-width="4" stroke-linecap="round"/>
+            <!-- striped body -->
+            <path d="M-36 28 Q0 20 36 28 L34 150 Q0 158 -34 150 Z" fill="currentColor" stroke="#232323" stroke-width="5" stroke-linejoin="round"/>
+            <path d="M-35 52 Q0 45 35 52 M-35 76 Q0 69 35 76 M-35 100 Q0 93 35 100 M-35 124 Q0 117 35 124"
+              fill="none" stroke="rgba(35,35,35,.4)" stroke-width="4" stroke-linecap="round"/>
+            <!-- wobbly head -->
+            <path d="M-40 -38 Q-44 -78 -12 -88 Q22 -96 38 -70 Q48 -44 34 -18 Q16 4 -12 0 Q-36 -4 -40 -38Z"
+              fill="#fffdf4" stroke="#232323" stroke-width="5" stroke-linejoin="round"/>
+            <!-- star eyes -->
+            <path d="M-24 -52 l3 8 8 1 -6 5 2 8 -7-5 -7 5 2-8 -6-5 8-1Z" fill="#232323"/>
+            <path d="M14 -52 l3 8 8 1 -6 5 2 8 -7-5 -7 5 2-8 -6-5 8-1Z" fill="#232323"/>
+            <!-- open happy mouth + cheeks -->
+            <path d="M-11 -24 Q0 -8 13 -24 Q6 -14 0 -15 Q-6 -14 -11 -24Z" fill="#232323"/>
+            <path d="M-32 -28 q6 4 11 1 M22 -27 q6 3 11-1" fill="none" stroke="#ff8fab" stroke-width="4" stroke-linecap="round"/>
+          </g>
+          <g id="spark">
+            <path d="M0 -16 V16 M-16 0 H16" stroke="#0052ff" stroke-width="5" stroke-linecap="round"/>
+          </g>
+        </defs>
+
+        <!-- sparkles -->
+        <use href="#spark" class="spark"    x="0" y="0" transform="translate(88 118)"/>
+        <use href="#spark" class="spark s2" transform="translate(300 92) scale(.8)"/>
+        <use href="#spark" class="spark s3" transform="translate(512 118) scale(.9)"/>
+        <use href="#spark" class="spark s2" transform="translate(716 210) scale(.75)"/>
+        <path d="M392 128 l26 -10 M404 152 l30 -12 M388 104 l22 -8" stroke="#0052ff" stroke-width="5" stroke-linecap="round"/>
+
+        <!-- family -->
+        <g class="person p1" color="#ffd9e2"><use href="#person" transform="translate(140 268)"/>
+          <path d="M118 176 q4-26 24-28 q20 2 22 26 q-24-10-46 2Z" fill="#7a4a21" stroke="#232323" stroke-width="4" stroke-linejoin="round"/>
+          <circle cx="141" cy="146" r="13" fill="#7a4a21" stroke="#232323" stroke-width="4"/>
+        </g>
+        <g class="person p2" color="#d6e6ff"><use href="#person" transform="translate(330 268)"/>
+          <path d="M296 188 q6-24 34-25 q28 1 34 25 q-18-12-34-11 q-16-1-34 11Z" fill="#232323"/>
+        </g>
+        <g class="person p3" color="#bcd4ff"><use href="#person" transform="translate(520 268)"/>
+          <path d="M488 190 q2-28 32-30 q30 2 32 30 l-10-16 -12 12 -12-14 -12 12 -10-10Z" fill="#0052ff" stroke="#232323" stroke-width="4" stroke-linejoin="round"/>
+        </g>
+        <g class="person p4" color="#cdeccb"><use href="#person" transform="translate(685 268) scale(.92)"/>
+          <path d="M652 196 q0-30 33-32 q33 2 33 32 q-33-14-66 0Z" fill="#ffb703" stroke="#232323" stroke-width="4" stroke-linejoin="round"/>
+        </g>
+
+        <!-- table -->
+        <path d="M36 448 Q400 440 764 448" fill="none" stroke="#232323" stroke-width="6" stroke-linecap="round"/>
+        <path d="M96 450 L90 532 M704 450 L712 532" stroke="#232323" stroke-width="6" stroke-linecap="round"/>
+      </svg>
+
+      <button class="bubble" id="bubble" type="button" aria-label="Family speech bubble, click to change the words">
+        <span class="who">the family says:</span>
+        <span class="say" id="say">Base is fast, cheap, and fun!</span>
+      </button>
+
+      <!-- clickable blue breads -->
+      <button class="bread b1" type="button" data-bread aria-label="Eat the first blue bread"></button>
+      <button class="bread b2" type="button" data-bread aria-label="Eat the second blue bread"></button>
+      <button class="bread b3" type="button" data-bread aria-label="Eat the third blue bread"></button>
+    </div>
+  </section>
+
+  <div class="controls">
+    <div class="counter" role="status" aria-live="polite">
+      <span class="n" id="count">0</span>
+      <span class="lbl">blue breads eaten</span>
+      <span class="mood" id="mood">tummies are still empty…</span>
+    </div>
+    <button class="gas" id="gas" type="button">Let's go to 2027 →</button>
+  </div>
+
+  <div class="strip" aria-hidden="true"><span class="track" id="track"></span></div>
+
+  <h2>Why is the family <span class="u">so excited?</span></h2>
+  <div class="notes">
+    <article class="note n1">
+      <svg viewBox="0 0 60 60" aria-hidden="true"><g fill="none" stroke="#232323" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M34 4 L14 34 L28 34 L22 56 L46 24 L31 24 Z" fill="#ffe58a"/></g></svg>
+      <h3>Lightning fast</h3>
+      <p>Blink and it's already there. No time for the family to get sleepy waiting.</p>
+    </article>
+    <article class="note n2">
+      <svg viewBox="0 0 60 60" aria-hidden="true"><g fill="none" stroke="#232323" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M8 22 Q30 12 52 22 L50 44 Q30 52 10 44 Z" fill="#0052ff"/>
+        <path d="M20 30 l7 5 M33 28 l7 5" stroke="#fff"/></g></svg>
+      <h3>Nice and cheap</h3>
+      <p>As cheap as the blue bread on this table. Everyone in the family can have a bite.</p>
+    </article>
+    <article class="note n3">
+      <svg viewBox="0 0 60 60" aria-hidden="true"><g fill="none" stroke="#232323" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M30 52 Q6 36 10 20 Q13 8 25 12 Q30 14 30 20 Q30 14 36 12 Q48 8 50 20 Q54 36 30 52Z" fill="#ff8fab"/></g></svg>
+      <h3>For everyone</h3>
+      <p>From first-timers to old friends — there are enough seats for everyone.</p>
+    </article>
+  </div>
+
+  <h2>Countdown to <span class="u">2027</span></h2>
+  <div class="count" id="countdown" aria-label="Countdown to January 1, 2027">
+    <div class="cell"><div class="v" id="cd-d">–</div><div class="k">days</div></div>
+    <div class="cell"><div class="v" id="cd-h">–</div><div class="k">hours</div></div>
+    <div class="cell"><div class="v" id="cd-m">–</div><div class="k">minutes</div></div>
+    <div class="cell"><div class="v" id="cd-s">–</div><div class="k">seconds</div></div>
+  </div>
+  <p class="count-note" id="count-note">hang tight, eat some bread while we wait…</p>
+
+  <footer>
+    <p>Made with a blue <span class="heart">♥</span> for fun with the Base family.</p>
+    <p class="small">A fan page just for fun — not an official Base site.</p>
+  </footer>
+</main>
+
+<script>
+(function(){
+  "use strict";
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------- blue bread template ---------- */
+  var breadSVG =
+    '<svg viewBox="0 0 150 92" aria-hidden="true">' +
+      '<ellipse cx="75" cy="76" rx="66" ry="13" fill="#fff" stroke="#232323" stroke-width="4"/>' +
+      '<ellipse cx="75" cy="74" rx="46" ry="8" fill="none" stroke="rgba(35,35,35,.35)" stroke-width="3"/>' +
+      '<g class="loaf">' +
+        '<path d="M28 72 Q24 34 58 26 Q96 18 116 36 Q128 48 122 72 Q75 80 28 72Z" fill="#0052ff" stroke="#232323" stroke-width="4.5" stroke-linejoin="round"/>' +
+        '<path d="M48 42 l12 9 M74 36 l12 9 M99 42 l11 8" stroke="#fff" stroke-width="5" stroke-linecap="round"/>' +
+        '<circle cx="52" cy="60" r="3.4" fill="#232323"/><circle cx="98" cy="60" r="3.4" fill="#232323"/>' +
+        '<path d="M66 62 Q75 70 85 62" fill="none" stroke="#232323" stroke-width="3.5" stroke-linecap="round"/>' +
+      '</g>' +
+    '</svg>';
+
+  /* ---------- confetti ---------- */
+  var canvas = document.getElementById("confetti");
+  var ctx = canvas.getContext("2d");
+  var parts = [], raf = null;
+  var COLORS = ["#0052ff","#ffb703","#ff8fab","#7ac74f","#232323","#7fb2ff"];
+  function resize(){ canvas.width = innerWidth; canvas.height = innerHeight; }
+  resize(); addEventListener("resize", resize);
+
+  function spawn(x, y, n, spread, power){
+    if (reduced) n = Math.min(n, 14);
+    for (var i = 0; i < n; i++){
+      var a = Math.random() * Math.PI * 2;
+      var v = (Math.random() * .75 + .25) * power;
+      parts.push({
+        x:x, y:y,
+        vx:Math.cos(a) * v * spread,
+        vy:Math.sin(a) * v - power * .55,
+        w:5 + Math.random() * 7, h:4 + Math.random() * 6,
+        rot:Math.random() * Math.PI, vr:(Math.random() - .5) * .35,
+        color:COLORS[(Math.random() * COLORS.length) | 0],
+        circle:Math.random() < .3, life:1
+      });
+    }
+    if (!raf) tick();
+  }
+  function burst(x, y, n){ spawn(x, y, n || 46, 1, 8.5); }
+  function rain(n){
+    for (var i = 0; i < n; i++){
+      parts.push({
+        x:Math.random() * innerWidth, y:-20 - Math.random() * innerHeight * .35,
+        vx:(Math.random() - .5) * 2.4, vy:2 + Math.random() * 3.4,
+        w:5 + Math.random() * 7, h:4 + Math.random() * 6,
+        rot:Math.random() * Math.PI, vr:(Math.random() - .5) * .3,
+        color:COLORS[(Math.random() * COLORS.length) | 0],
+        circle:Math.random() < .3, life:1
+      });
+    }
+    if (!raf) tick();
+  }
+  function tick(){
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    parts = parts.filter(function(p){ return p.y < canvas.height + 40 && p.life > 0; });
+    parts.forEach(function(p){
+      p.vy += .22; p.vx *= .99; p.vy *= .995;
+      p.x += p.vx; p.y += p.vy; p.rot += p.vr;
+      if (p.y > canvas.height - 130) p.life -= .02;
+      ctx.save();
+      ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+      ctx.globalAlpha = Math.max(p.life, 0);
+      ctx.fillStyle = p.color;
+      if (p.circle){ ctx.beginPath(); ctx.arc(0, 0, p.w / 2, 0, 7); ctx.fill(); }
+      else ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+      ctx.restore();
+    });
+    raf = parts.length ? requestAnimationFrame(tick) : (ctx.clearRect(0,0,canvas.width,canvas.height), null);
+  }
+
+  /* ---------- eating the blue bread ---------- */
+  var count = 0;
+  var countEl = document.getElementById("count");
+  var moodEl = document.getElementById("mood");
+  var stage = document.getElementById("stage");
+  var MOODS = [
+    [0,  "tummies are still empty…"],
+    [1,  "yum! first blue bread!"],
+    [3,  "the family is chewing along…"],
+    [6,  "the plates are getting empty"],
+    [10, "ten! blue tummies everywhere"],
+    [16, "now this is a bread party"],
+    [25, "the family shouts: MORE! MORE!"],
+    [40, "blue bread legend of 2027!"],
+    [60, "okay, the kitchen is officially overwhelmed"]
+  ];
+  function moodFor(n){
+    var m = MOODS[0][1];
+    MOODS.forEach(function(pair){ if (n >= pair[0]) m = pair[1]; });
+    return m;
+  }
+
+  document.querySelectorAll("[data-bread]").forEach(function(btn){
+    btn.innerHTML = breadSVG;
+    var bites = 0;
+    btn.addEventListener("click", function(ev){
+      count++;
+      countEl.textContent = count;
+      moodEl.textContent = moodFor(count);
+
+      var r = btn.getBoundingClientRect();
+      burst(ev.clientX || r.left + r.width / 2, ev.clientY || r.top + r.height / 2, 42);
+
+      /* floating +1 over the stage */
+      var sr = stage.getBoundingClientRect();
+      var plus = document.createElement("span");
+      plus.className = "plus1";
+      plus.textContent = "+1 yum!";
+      plus.style.left = (r.left - sr.left + r.width / 2) + "px";
+      plus.style.top = (r.top - sr.top - 6) + "px";
+      stage.appendChild(plus);
+      setTimeout(function(){ plus.remove(); }, 1050);
+
+      /* loaf shrinks bite by bite, then a fresh one pops in */
+      bites++;
+      var loaf = btn.querySelector(".loaf");
+      if (bites >= 4){
+        bites = 0;
+        loaf.style.transform = "scale(.25) rotate(-14deg)";
+        setTimeout(function(){
+          loaf.style.transform = "scale(1.18) rotate(3deg)";
+          setTimeout(function(){ loaf.style.transform = ""; }, 190);
+          var r2 = btn.getBoundingClientRect();
+          burst(r2.left + r2.width / 2, r2.top + r2.height / 2, 26);
+        }, 230);
+      } else {
+        var s = 1 - bites * .17;
+        loaf.style.transform = "scale(" + s + ") rotate(" + (bites % 2 ? -4 : 4) + "deg)";
+      }
+
+      if (count % 10 === 0) rain(90);
+    });
+  });
+
+  /* ---------- speech bubble phrases ---------- */
+  var PHRASES = [
+    "Base is fast, cheap, and fun!",
+    "2027 is the year of Base, mark it down!",
+    "Blue bread first, then we go!",
+    "Everyone can join the fun!",
+    "Hands up, everybody — let's go!",
+    "Slow and steady, as long as we're together!"
+  ];
+  var pi = 0, sayEl = document.getElementById("say");
+  document.getElementById("bubble").addEventListener("click", function(ev){
+    pi = (pi + 1) % PHRASES.length;
+    sayEl.textContent = PHRASES[pi];
+    burst(ev.clientX, ev.clientY, 24);
+  });
+
+  /* ---------- Let's go to 2027 ---------- */
+  var rocket = document.getElementById("rocket");
+  var banner = document.getElementById("banner");
+  var sheet = document.getElementById("sheet");
+  var flying = false;
+  document.getElementById("gas").addEventListener("click", function(){
+    if (flying) return;
+    flying = true;
+    rocket.classList.remove("fly"); banner.classList.remove("show");
+    void rocket.offsetWidth; /* restart animations */
+    rocket.classList.add("fly");
+    banner.classList.add("show");
+    sheet.classList.add("shake");
+    rain(150);
+    setTimeout(function(){ burst(innerWidth * .3, innerHeight * .4, 70); }, 450);
+    setTimeout(function(){ burst(innerWidth * .72, innerHeight * .3, 70); }, 950);
+    setTimeout(function(){
+      sheet.classList.remove("shake");
+      flying = false;
+    }, 2700);
+  });
+
+  /* ---------- marquee ---------- */
+  var chunk = "BASE ✦ 2027 ✦ BLUE BREAD ✦ LET'S GO ✦ EXCITED FAMILY ✦ ";
+  document.getElementById("track").textContent = chunk.repeat(6);
+
+  /* ---------- countdown to 1 Jan 2027 (WIB) ---------- */
+  var target = new Date("2027-01-01T00:00:00+07:00").getTime();
+  var dEl = document.getElementById("cd-d"), hEl = document.getElementById("cd-h"),
+      mEl = document.getElementById("cd-m"), sEl = document.getElementById("cd-s"),
+      noteEl = document.getElementById("count-note");
+  function pad(n){ return (n < 10 ? "0" : "") + n; }
+  function updateCountdown(){
+    var diff = target - Date.now();
+    if (diff <= 0){
+      dEl.textContent = hEl.textContent = mEl.textContent = sEl.textContent = "0";
+      noteEl.textContent = "2027 is here — it's the year of Base!";
+      return;
+    }
+    var s = Math.floor(diff / 1000);
+    dEl.textContent = Math.floor(s / 86400);
+    hEl.textContent = pad(Math.floor(s % 86400 / 3600));
+    mEl.textContent = pad(Math.floor(s % 3600 / 60));
+    sEl.textContent = pad(s % 60);
+  }
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+
+  /* welcome sprinkle */
+  setTimeout(function(){ rain(60); }, 500);
+})();
+</script>
+</body>
+</html>
